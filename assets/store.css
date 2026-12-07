@@ -25,11 +25,6 @@ header {
   gap: 2rem;
   min-height: 80px;
 }
-.brand img {
-  width: 76px;
-  height: 76px;
-  object-fit: contain;
-}
 nav,
 .collection-links,
 .filters,
@@ -268,10 +263,6 @@ footer {
   nav {
     gap: 0.6rem;
   }
-  .brand img {
-    width: 50px;
-    height: 58px;
-  }
   .bag {
     padding: 0.35rem 0.65rem;
   }
@@ -407,5 +398,46 @@ header nav {
     border: 0;
     box-shadow: none;
     padding: 0 1rem;
+  }
+}
+
+.brand {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.8rem);
+  white-space: nowrap;
+}
+.brand a {
+  text-decoration: none;
+}
+
+header .navbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.7fr) minmax(0, 1fr);
+  grid-template-areas: "brand navigation cart";
+  column-gap: clamp(1rem, 2.4vw, 2.25rem);
+}
+header .bag {
+  grid-area: cart;
+  justify-self: end;
+  margin: 0;
+}
+header .brand {
+  grid-area: brand;
+  justify-self: start;
+}
+header #main-nav {
+  grid-area: navigation;
+  justify-content: center;
+}
+@media (max-width: 850px) {
+  header .navbar {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand menu cart" "navigation navigation navigation";
+    gap: 0 0.5rem;
+  }
+  header .menu-toggle {
+    grid-area: menu;
+    justify-self: center;
+    margin: 0;
   }
 }

@@ -206,7 +206,7 @@ http
       const pathname = new URL(req.url, "http://localhost").pathname;
       if (pathname.startsWith("/api/"))
         return await api(req, res, pathname.slice(5));
-      const file = pathname === "/" ? "index.html" : pathname.slice(1);
+      const file = pathname === "/" ? "/" : pathname.slice(1);
       if (!["GET", "HEAD"].includes(req.method) || !files.has(file))
         fail(404, "Page unavailable.");
       res.setHeader(

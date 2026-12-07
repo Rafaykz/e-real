@@ -180,7 +180,7 @@ document.querySelector("#contact")?.addEventListener("submit", (event) => {
   event.preventDefault();
   const fields = new FormData(event.target);
   location.href =
-    "mailto:support@commclothing.shop?subject=" +
+    "mailto:support@commclothing.Shop?subject=" +
     encodeURIComponent(fields.get("subject")) +
     "&body=" +
     encodeURIComponent(
